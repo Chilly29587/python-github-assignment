@@ -1,25 +1,21 @@
-# -----------------------------------------------------
 # Study Time Tracker Program
-# This program asks the user how many hours they studied
-# today, calculates an estimated weekly study total, and
-# includes basic error handling to prevent bad input.
-# -----------------------------------------------------
+# This program calculates weekly study hours based on user input
 
-print("Welcome to the Study Time Tracker!")
+# Welcome message
+print("Welcome to my Python program!")
 
-# Ask the user for daily study hours
+# Ask user for hours studied today
 hours = input("How many hours did you study today? ")
 
+# Convert input to float and handle errors
 try:
-    # Convert input to a number
     hours = float(hours)
-
-    # Calculate estimated weekly study hours
-    weekly_hours = hours * 7
-
-    # Output the result clearly
-    print(f"Great job! At this pace, you will study about {weekly_hours} hours this week.")
-
 except ValueError:
-    # Handle situations where the input is not a number
-    print("Error: Please enter a valid number for hours studied.")
+    print("Please enter a valid number.")
+    exit()
+
+# Calculate weekly study hours
+weekly_hours = hours * 7
+
+# Display result to user
+print(f"You are on track to study {weekly_hours} hours this week.")
